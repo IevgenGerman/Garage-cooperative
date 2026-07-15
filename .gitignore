@@ -1,0 +1,17 @@
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+.DS_Store
+venv/
+.venv/
+.pytest_cache/
+**__pycache__/
+*.sqlite3
+local_settings.py
+*.log
+
+# Django static and media files (collected/uploaded, not source)
+staticfiles/
+media/

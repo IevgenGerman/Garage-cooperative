@@ -39,7 +39,7 @@ class Driver(AbstractUser):
         return f'{self.username} ({self.first_name} {self.last_name})'
 
     def get_absolute_url(self):
-        return reverse('garage:driver-detail', kwargs={'slug': self.slug})
+        return reverse('cooperative:driver-detail', kwargs={'slug': self.slug})
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -134,7 +134,7 @@ class Garage(models.Model):
         return f'Garage #{self.number}'
 
     def get_absolute_url(self):
-        return reverse('garage:garage-detail', kwargs={'slug': self.slug})
+        return reverse('cooperative:garage-detail', kwargs={'slug': self.slug})
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -206,7 +206,7 @@ class Car(models.Model):
         return f'{self.manufacturer} {self.model} ({self.license_plate})'
 
     def get_absolute_url(self):
-        return reverse('garage:car-detail', kwargs={'slug': self.slug})
+        return reverse('cooperative:car-detail', kwargs={'slug': self.slug})
 
     def save(self, *args, **kwargs):
         if not self.slug:

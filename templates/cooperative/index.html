@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Garage Cooperative</h1>
+  <p>Welcome to the cooperative service!</p>
+
+  <h2>Cooperative in numbers</h2>
+  <ul>
+    <li><strong>Garages:</strong> {{ num_garages }}</li>
+    <li><strong>Drivers:</strong> {{ num_drivers }}</li>
+    <li><strong>Cars:</strong> {{ num_cars }}</li>
+  </ul>
+
+  <h2>Upcoming events</h2>
+  {% if upcoming_events %}
+    <ul>
+      {% for event in upcoming_events %}
+        <li>
+          {{ event.date }} - {{ event.title }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no upcoming events.</p>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+    <h2>Your garages</h2>
+    {% if own_garages %}
+      <ul>
+        {% for garage in own_garages %}
+          <li>
+            Garage #{{ garage.number }}
+            - Electricity debt: {{ garage.electricity_debt }} UAH,
+            Rent debt: {{ garage.rent_debt }} UAH
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>You do not own or rent any garages yet.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}
